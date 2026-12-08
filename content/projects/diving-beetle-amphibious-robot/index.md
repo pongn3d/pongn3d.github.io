@@ -8,6 +8,7 @@ endDate: "present"
 role: "Research Intern"
 context: "Bio-Inspired Robotics & Neural Engineering Lab, VISTEC, Rayong, Thailand"
 featured: true
+hidden: true
 featuredOrder: 1
 summary: "A bio-inspired amphibious robot that walks on land and generates passive asymmetric force for swimming through morphological computation."
 results: []

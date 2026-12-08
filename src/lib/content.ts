@@ -54,8 +54,10 @@ export function readProjects(): ProjectDocument[] {
   });
   const slugs = new Set(documents.map(({ project }) => project.slug));
   if (slugs.size !== documents.length) throw new Error('Project slugs must be unique.');
-  const featured = documents.filter(({ project }) => project.featured).map(({ project }) => project);
-  if (featured.length !== 6) throw new Error(`Expected exactly 6 featured projects but found ${featured.length}. Set featured and featuredOrder in project frontmatter.`);
+  // Hidden projects (hidden: true) are still validated, but no page, card, filter or link shows them.
+  const visible = documents.filter(({ project }) => !project.hidden);
+  const featured = visible.filter(({ project }) => project.featured).map(({ project }) => project);
+  if (featured.length > 6) throw new Error(`At most 6 projects can be featured, but ${featured.length} are. Set featured: false on some projects.`);
   const orders = featured.map(({ featuredOrder }) => featuredOrder);
   if (orders.some((order) => order === undefined) || new Set(orders).size !== orders.length) throw new Error('Every featured project needs a unique featuredOrder.');
   const experiences = readExperiences();
@@ -70,7 +72,7 @@ export function readProjects(): ProjectDocument[] {
       if (!slugs.has(relatedSlug)) throw new Error(`Project "${project.slug}" references missing related project slug "${relatedSlug}".`);
     }
   }
-  return documents;
+  return visible;
 }
 
 export function readFeaturedProjects(): Project[] {

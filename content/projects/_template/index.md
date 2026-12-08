@@ -11,6 +11,7 @@ endDate: "2026-01" # YYYY-MM or present.
 role: "[TODO: Role; do not invent one]"
 context: "[TODO: Course, lab, competition or other context]"
 featured: false # Use true for a homepage feature.
+# hidden: true # Uncomment to hide this project everywhere on the site; delete the line to show it again.
 featuredOrder: 7 # Required and unique only when featured=true.
 summary: "[TODO: One factual sentence for cards and archive]"
 results: [] # Supplied key numbers/results only; leave empty when none were supplied.

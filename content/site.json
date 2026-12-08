@@ -59,7 +59,7 @@
   ],
   "homepage": {
     "credentialsLabel": "At a glance",
-    "featuredEyebrow": "01 / A SMALL SELECTION · 06 PROJECTS",
+    "featuredEyebrow": "01 / A SMALL SELECTION · {count} PROJECTS",
     "featuredHeading": "Selected work",
     "featuredLink": "Browse the work",
     "featuredLinkHref": "/work/",

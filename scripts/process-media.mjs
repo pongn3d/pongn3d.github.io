@@ -57,6 +57,7 @@ async function processImage(slug, sourceName, sourcePath) {
 
 async function processProject(slug, folder, markdownPath) {
   const { data } = matter(await readFile(markdownPath, 'utf8'));
+  if (data.hidden === true) return; // hidden projects publish no media
   const entry = { images: {}, videos: {} };
   const imageNames = new Set([data.cover, ...(Array.isArray(data.photos) ? data.photos.map((photo) => photo?.src) : []), ...(Array.isArray(data.videos) ? data.videos.map((video) => video?.poster).filter(Boolean) : [])]);
   for (const name of imageNames) {

@@ -83,6 +83,7 @@ export const ProjectSchema = z.object({
   overview: z.string().min(1), whatIDid: z.array(z.string()).min(1), process: z.array(z.string()).default([]), learning: z.string().min(1),
   experience: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(), achievement: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
   relatedProjects: z.array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)).default([]),
+  hidden: z.boolean().default(false),
 });
 
 export const ExperienceSchema = z.object({
