@@ -72,5 +72,8 @@ const absoluteOpenGraphImage = siteBaseUrl ? new URL(openGraphImage.replace(/^\/
     <Navigation site={site} />
     <slot />
     <Footer site={site} />
+    <script>
+      import '../scripts/reveal.ts';
+    </script>
   </body>
 </html>
