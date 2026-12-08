@@ -7,7 +7,8 @@ startDate: "2025-10"
 endDate: "2025-11"
 role: "[TODO: Add role]"
 context: "Kinematics course"
-featured: false
+featured: true
+featuredOrder: 7
 summary: "A 2-R planar manipulator model spanning kinematics, dynamics and joint-space control."
 results: []
 spec: "2-R planar manipulator · MATLAB/Simulink · Simscape validation"
